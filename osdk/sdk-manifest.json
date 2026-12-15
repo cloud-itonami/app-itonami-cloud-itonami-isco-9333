@@ -1,0 +1,90 @@
+{
+  "ontologyRid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-cloud-itonami-isco-933-v1",
+  "ontologyApiName": "cloudItonamiAppItonamiCloudItonamiIsco9333",
+  "ontologySha256": "53ce0aac494e06473d538719efb1730af636d473818284664ae0a675a4e9daa3",
+  "ontologyMetadataSha256": "858413d2cc95e810c4c50e2ff9df6ce93ca6dc25c17979626c081d664e45cfd1",
+  "sdkTreeSha256": "d176f0ac2de335e0a16bbd516121c35a21a8cb949505a51fc3e84d4256fbd3a6",
+  "fileCount": 20,
+  "files": [
+    {
+      "path": "sdk/OntologyMetadata.ts",
+      "sha256": "78a1c9cb0dccbb4015fa25ed7ec15d4e6fb97ee77e9fd4183d12acdec486f07f"
+    },
+    {
+      "path": "sdk/index.ts",
+      "sha256": "b3b03a07bfffcab03f3015d20308b7ae09b6b547faeb133c3bde8bec125a367a"
+    },
+    {
+      "path": "sdk/ontology/actions.ts",
+      "sha256": "5d63144aff5426ffa67a0326c3c29dd118790ad1fe2d52cef5371577f21d67a7"
+    },
+    {
+      "path": "sdk/ontology/actions/appendAuditEntry.ts",
+      "sha256": "cfa2531fe1bd79d3235eb1a925464cb07b2d033c2306cdd5418da316a0cbdb92"
+    },
+    {
+      "path": "sdk/ontology/actions/approveLoadingOperation.ts",
+      "sha256": "8162a970ab7aea9cc1f6b1bbaacf848216e91282f090c0d8b8e020e22ca52ffd"
+    },
+    {
+      "path": "sdk/ontology/actions/assignDockToPallet.ts",
+      "sha256": "5fb4927ab5bbbb5b5892fd40cdaa556733e77fe22b40640b05c4e1921255b7f9"
+    },
+    {
+      "path": "sdk/ontology/actions/governPalletDecision.ts",
+      "sha256": "7c1f44629f70664385dd7bbc389de28a5a9b1dd1643326dba3d803319529c131"
+    },
+    {
+      "path": "sdk/ontology/actions/reconcilePalletWeight.ts",
+      "sha256": "eee19ba848cbea44a157c56574b0f63195984b105b064a883043f3c755d196b4"
+    },
+    {
+      "path": "sdk/ontology/actions/registerFreightManifest.ts",
+      "sha256": "6c21a9c1e848a7df72be53167a67f87b8b85f768ac86cc88175617a855b1f4d4"
+    },
+    {
+      "path": "sdk/ontology/agents.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "sdk/ontology/interfaces.ts",
+      "sha256": "880015bae18831f601d8d4b2bac91a534e2cc2b1b79c6e75658dbf90cf86e3b5"
+    },
+    {
+      "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
+      "sha256": "2086e7454af128fd9f8d8d95d9a6034252367196b533ceb154d0dc8b596a2c61"
+    },
+    {
+      "path": "sdk/ontology/objects.ts",
+      "sha256": "0e39bbac8378da5df138a210d84b228caf0824ca39c4632adc1c5e2028bd9f94"
+    },
+    {
+      "path": "sdk/ontology/objects/AuditLedgerEntry.ts",
+      "sha256": "a44cb010959b6eb2cafc7913a978a0596ff286a8389a1515da4212fcb464867e"
+    },
+    {
+      "path": "sdk/ontology/objects/DockAssignment.ts",
+      "sha256": "67f2facf58f4483d6ba2922951f80a60fc351132680f5573d8e32355d04fd8c8"
+    },
+    {
+      "path": "sdk/ontology/objects/FreightManifest.ts",
+      "sha256": "14e3d909364cecdd12547d127fe5ea4cdcd856aa294910948e98b6fa703f7b66"
+    },
+    {
+      "path": "sdk/ontology/objects/GovernorDecision.ts",
+      "sha256": "ef782b8547b87ad982b7fdfa2c4729ac1af14581cce783e011ed7814036fb085"
+    },
+    {
+      "path": "sdk/ontology/objects/HandlingActor.ts",
+      "sha256": "9654d90ac62a1aa34722cee042aeef492af7b99f03c9917f85077d2e7424dc6e"
+    },
+    {
+      "path": "sdk/ontology/objects/PalletUnit.ts",
+      "sha256": "c15addfbdb955037cbe9a7ab139871a71d3160b5eaad84e3204fa43dcad7a7a2"
+    },
+    {
+      "path": "sdk/ontology/queries.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    }
+  ]
+}
