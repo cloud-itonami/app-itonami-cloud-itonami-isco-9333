@@ -1,11 +1,33 @@
 export const REPO_FULL_NAME = "cloud-itonami/app-itonami-cloud-itonami-isco-9333" as const;
 export const ONTOLOGY_RID = "ri.ontology.main.ontology.cloud-itonami-app-itonami-cloud-itonami-isco-933-v1" as const;
-export const ONTOLOGY_NAMESPACE = "cloud.itonami.freighthandlingisco9333" as const;
+export const ONTOLOGY_NAMESPACE = "cloud.itonami.isco9333" as const;
 export const ONTOLOGY_API_NAME = "cloudItonamiAppItonamiCloudItonamiIsco9333" as const;
-export const ONTOLOGY_DISPLAY_NAME = "Freight Handling Governance Ontology" as const;
-export const ONTOLOGY_SUMMARY = "Ontology for ISCO-08 9333 freight handling operations, modeling pallet intake, weight reconciliation, dock assignment, and governor-gated loading decisions." as const;
-export const INTERFACE_API_NAME = "DomainGovernedArtifact" as const;
-export const SDK_PACKAGE_NAME = "@itonami/freight-handling-isco-9333-osdk/1" as const;
+export const ONTOLOGY_DISPLAY_NAME = "ISCO-9333 Canonical Taxonomy" as const;
+export const ONTOLOGY_SUMMARY = "ISCO-9333: cloud-itonami-isco-9333" as const;
+export const INTERFACE_API_NAME = "gov.DomainGovernedArtifact" as const;
+export const CROSS_ONTOLOGY_MODE = true as const;
+export const ONTOLOGY_VERIFICATION_STATE = "confirmed" as const;
+export const CANONICAL_PARENT_OBJECT = "oac.BunruiTaikeiScheme" as const;
+export const CANONICAL_PARENT_INTERFACE = "oac.ShokugyoGyoseiBunrui" as const;
+export const IMPORTED_ONTOLOGY_REFS = ["west-manifest.governance-core (gov.DomainGovernedArtifact, gov.RepositoryAnchor)","itonami.oac.keisan.shushu (oac.BunruiTaikeiScheme)"] as const;
+export const CROSS_ONTOLOGY_LINKS = [
+  {
+    "apiName": "isco9333ToRepositoryAnchor",
+    "fromObject": "Isco9333SchemeEntry",
+    "targetObject": "gov.RepositoryAnchor",
+    "targetOntology": "west-manifest.governance-core",
+    "foreignKey": "repositoryAnchorId"
+  },
+  {
+    "apiName": "isco9333ToCanonicalParent",
+    "fromObject": "Isco9333SchemeEntry",
+    "targetObject": "oac.BunruiTaikeiScheme",
+    "targetOntology": "itonami.oac.keisan.shushu",
+    "foreignKey": "canonicalTargetId"
+  }
+] as const;
+export const MD_DOCS_INDEXED = 9 as const;
+export const SDK_PACKAGE_NAME = "@itonami/isco-9333-osdk/1" as const;
 export const GREEN_CROSS_ADR = "ADR-2608130100" as const;
 export const CREDENTIAL_CARDS_ADR = "ADR-0093" as const;
 export const RESERVED_YATAVERSE_PORT = 8788 as const;
@@ -17,37 +39,23 @@ export const GOVERNANCE_STATUSES = ["admitted", "passed", "recorded", "blocked"]
 export type GovernanceStatus = (typeof GOVERNANCE_STATUSES)[number];
 
 export const OBJECT_TYPE_PRIMARY_KEYS = {
-  "FreightManifest": "manifestId",
-  "PalletUnit": "palletId",
-  "DockAssignment": "assignmentId",
-  "GovernorDecision": "decisionId",
-  "HandlingActor": "actorId",
-  "AuditLedgerEntry": "entryId"
+  "Isco9333SchemeEntry": "schemeEntryId",
+  "Isco9333ConceptNode": "conceptNodeId",
+  "Isco9333CrosswalkEdge": "crosswalkEdgeId",
+  "Isco9333Receipt": "receiptId"
 } as const;
 export const ACTION_BINDINGS = {
-  "register-freight-manifest": {
-    "objectType": "FreightManifest",
-    "primaryKey": "manifestId"
+  "confirm-taxonomy-scheme": {
+    "objectType": "Isco9333SchemeEntry",
+    "primaryKey": "schemeEntryId"
   },
-  "reconcile-pallet-weight": {
-    "objectType": "PalletUnit",
-    "primaryKey": "palletId"
+  "register-concept-node": {
+    "objectType": "Isco9333ConceptNode",
+    "primaryKey": "conceptNodeId"
   },
-  "assign-dock-to-pallet": {
-    "objectType": "DockAssignment",
-    "primaryKey": "assignmentId"
-  },
-  "govern-pallet-decision": {
-    "objectType": "GovernorDecision",
-    "primaryKey": "decisionId"
-  },
-  "approve-loading-operation": {
-    "objectType": "GovernorDecision",
-    "primaryKey": "decisionId"
-  },
-  "append-audit-entry": {
-    "objectType": "AuditLedgerEntry",
-    "primaryKey": "entryId"
+  "record-crosswalk-edge": {
+    "objectType": "Isco9333CrosswalkEdge",
+    "primaryKey": "crosswalkEdgeId"
   }
 } as const;
 export type ActionApiName = keyof typeof ACTION_BINDINGS;
