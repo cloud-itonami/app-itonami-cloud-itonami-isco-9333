@@ -1,23 +1,16 @@
-export {
-  appendAuditEntry,
-  approveLoadingOperation,
-  assignDockToPallet,
-  governPalletDecision,
-  reconcilePalletWeight,
-  registerFreightManifest,
-} from './ontology/actions.js';
+export { confirmTaxonomyScheme, recordCrosswalkEdge, registerConceptNode } from './ontology/actions.js';
 export * as $Actions from './ontology/actions.js';
 export {} from './ontology/agents.js';
 export * as $Agents from './ontology/agents.js';
 export { DomainGovernedArtifact } from './ontology/interfaces.js';
 export * as $Interfaces from './ontology/interfaces.js';
 export {
-  AuditLedgerEntry,
-  DockAssignment,
-  FreightManifest,
-  GovernorDecision,
-  HandlingActor,
-  PalletUnit,
+  RepositoryAnchor,
+  Isco9333ConceptNode,
+  Isco9333CrosswalkEdge,
+  Isco9333Receipt,
+  Isco9333SchemeEntry,
+  BunruiTaikeiScheme,
 } from './ontology/objects.js';
 export * as $Objects from './ontology/objects.js';
 export {} from './ontology/queries.js';

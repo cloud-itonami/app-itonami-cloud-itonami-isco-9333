@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { PalletUnit } from './PalletUnit.js';
+import type { Isco9333ConceptNode } from './Isco9333ConceptNode.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -15,37 +15,40 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace DockAssignment {
+export namespace Isco9333CrosswalkEdge {
   export type PropertyKeys =
-    | 'assignedAt'
-    | 'assignmentId'
+    | 'canonicalTargetId'
+    | 'conceptNodeId'
     | 'createdAt'
-    | 'dockIdentifier'
+    | 'crosswalkEdgeId'
     | 'egressPermitted'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isAuthorized'
-    | 'palletId'
+    | 'mappingRelation'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'targetConceptCode'
+    | 'targetSchemeCode'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly pallet: $SingleLinkAccessor<PalletUnit>;
+    readonly sourceConcept: $SingleLinkAccessor<Isco9333ConceptNode>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'AssignedAt'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly assignedAt: $PropType['timestamp'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'AssignmentId'
+     *   display name: 'ConceptNodeId'
      */
-    readonly assignmentId: $PropType['string'];
+    readonly conceptNodeId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -55,9 +58,9 @@ export namespace DockAssignment {
     /**
      *   property status: active
      *
-     *   display name: 'DockIdentifier'
+     *   display name: 'CrosswalkEdgeId'
      */
-    readonly dockIdentifier: $PropType['string'] | undefined;
+    readonly crosswalkEdgeId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -79,15 +82,33 @@ export namespace DockAssignment {
     /**
      *   property status: active
      *
-     *   display name: 'IsAuthorized'
+     *   display name: 'MappingRelation'
      */
-    readonly isAuthorized: $PropType['boolean'] | undefined;
+    readonly mappingRelation: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'PalletId'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly palletId: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'TargetConceptCode'
+     */
+    readonly targetConceptCode: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'TargetSchemeCode'
+     */
+    readonly targetSchemeCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -103,35 +124,35 @@ export namespace DockAssignment {
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<DockAssignment, DockAssignment.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isco9333CrosswalkEdge, Isco9333CrosswalkEdge.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof DockAssignment.Props = keyof DockAssignment.Props,
-  > = $Osdk.Instance<DockAssignment, OPTIONS, K>;
+    K extends keyof Isco9333CrosswalkEdge.Props = keyof Isco9333CrosswalkEdge.Props,
+  > = $Osdk.Instance<Isco9333CrosswalkEdge, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof DockAssignment.Props = keyof DockAssignment.Props,
+    K extends keyof Isco9333CrosswalkEdge.Props = keyof Isco9333CrosswalkEdge.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface DockAssignment extends $ObjectTypeDefinition {
+export interface Isco9333CrosswalkEdge extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'DockAssignment';
-  primaryKeyApiName: 'assignmentId';
+  apiName: 'Isco9333CrosswalkEdge';
+  primaryKeyApiName: 'crosswalkEdgeId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: DockAssignment.ObjectSet;
-    props: DockAssignment.Props;
-    linksType: DockAssignment.Links;
-    strictProps: DockAssignment.StrictProps;
-    requiredProps: 'assignmentId';
-    apiName: 'DockAssignment';
-    description: 'A proposed or confirmed dock assignment linking a pallet to a specific loading bay.';
-    displayName: 'Dock Assignment';
+    objectSet: Isco9333CrosswalkEdge.ObjectSet;
+    props: Isco9333CrosswalkEdge.Props;
+    linksType: Isco9333CrosswalkEdge.Links;
+    strictProps: Isco9333CrosswalkEdge.StrictProps;
+    requiredProps: 'crosswalkEdgeId';
+    apiName: 'Isco9333CrosswalkEdge';
+    description: 'Deterministic typed crosswalk link connecting ISCO-9333 concepts to external registries.';
+    displayName: 'ISCO-9333 Crosswalk Edge';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -139,30 +160,30 @@ export interface DockAssignment extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      pallet: $ObjectMetadata.Link<PalletUnit, false>;
+      sourceConcept: $ObjectMetadata.Link<Isco9333ConceptNode, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'assignmentId';
+    primaryKeyApiName: 'crosswalkEdgeId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'AssignedAt'
+       *   display name: 'CanonicalTargetId'
        */
-      assignedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'AssignmentId'
+       *   display name: 'ConceptNodeId'
        */
-      assignmentId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      conceptNodeId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -172,9 +193,9 @@ export interface DockAssignment extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'DockIdentifier'
+       *   display name: 'CrosswalkEdgeId'
        */
-      dockIdentifier: $PropertyDef<'string', 'nullable', 'single'>;
+      crosswalkEdgeId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -196,15 +217,33 @@ export interface DockAssignment extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsAuthorized'
+       *   display name: 'MappingRelation'
        */
-      isAuthorized: $PropertyDef<'boolean', 'nullable', 'single'>;
+      mappingRelation: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'PalletId'
+       *   display name: 'OntologyVerificationState'
        */
-      palletId: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'TargetConceptCode'
+       */
+      targetConceptCode: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'TargetSchemeCode'
+       */
+      targetSchemeCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -218,21 +257,21 @@ export interface DockAssignment extends $ObjectTypeDefinition {
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
     };
-    rid: 'ri.DockAssignment';
+    rid: 'ri.Isco9333CrosswalkEdge';
     status: 'ACTIVE';
-    titleProperty: 'assignmentId';
+    titleProperty: 'crosswalkEdgeId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const DockAssignment = {
+export const Isco9333CrosswalkEdge = {
   type: 'object',
-  apiName: 'DockAssignment',
+  apiName: 'Isco9333CrosswalkEdge',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'assignmentId',
+  primaryKeyApiName: 'crosswalkEdgeId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.DockAssignment',
+    rid: 'ri.Isco9333CrosswalkEdge',
   },
-} satisfies DockAssignment & { internalDoNotUseMetadata: { rid: string } } as DockAssignment;
+} satisfies Isco9333CrosswalkEdge & { internalDoNotUseMetadata: { rid: string } } as Isco9333CrosswalkEdge;

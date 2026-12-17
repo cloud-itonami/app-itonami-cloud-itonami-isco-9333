@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { PalletUnit } from './PalletUnit.js';
+import type { Isco9333SchemeEntry } from './Isco9333SchemeEntry.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -15,42 +15,40 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace FreightManifest {
+export namespace Isco9333Receipt {
   export type PropertyKeys =
-    | 'assignedDocks'
+    | 'canonicalTargetId'
     | 'createdAt'
-    | 'declaredWeightKg'
     | 'egressPermitted'
     | 'executionMode'
     | 'governanceStatus'
-    | 'manifestId'
+    | 'ontologyVerificationState'
+    | 'receiptId'
+    | 'repositoryAnchorId'
+    | 'rootCid'
+    | 'schemeEntryId'
+    | 'storageBackend'
     | 'updatedAt'
     | 'validationDigest'
-    | 'weightToleranceKg';
+    | 'verifiedAt';
 
   export interface Links {
-    readonly palletUnits: PalletUnit.ObjectSet;
+    readonly schemeEntry: $SingleLinkAccessor<Isco9333SchemeEntry>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'AssignedDocks'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly assignedDocks: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'CreatedAt'
      */
     readonly createdAt: $PropType['timestamp'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'DeclaredWeightKg'
-     */
-    readonly declaredWeightKg: $PropType['double'] | undefined;
     /**
      *   property status: active
      *
@@ -72,9 +70,39 @@ export namespace FreightManifest {
     /**
      *   property status: active
      *
-     *   display name: 'ManifestId'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly manifestId: $PropType['string'];
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ReceiptId'
+     */
+    readonly receiptId: $PropType['string'];
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RootCid'
+     */
+    readonly rootCid: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SchemeEntryId'
+     */
+    readonly schemeEntryId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'StorageBackend'
+     */
+    readonly storageBackend: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -90,41 +118,41 @@ export namespace FreightManifest {
     /**
      *   property status: active
      *
-     *   display name: 'WeightToleranceKg'
+     *   display name: 'VerifiedAt'
      */
-    readonly weightToleranceKg: $PropType['double'] | undefined;
+    readonly verifiedAt: $PropType['timestamp'] | undefined;
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<FreightManifest, FreightManifest.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isco9333Receipt, Isco9333Receipt.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof FreightManifest.Props = keyof FreightManifest.Props,
-  > = $Osdk.Instance<FreightManifest, OPTIONS, K>;
+    K extends keyof Isco9333Receipt.Props = keyof Isco9333Receipt.Props,
+  > = $Osdk.Instance<Isco9333Receipt, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof FreightManifest.Props = keyof FreightManifest.Props,
+    K extends keyof Isco9333Receipt.Props = keyof Isco9333Receipt.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface FreightManifest extends $ObjectTypeDefinition {
+export interface Isco9333Receipt extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'FreightManifest';
-  primaryKeyApiName: 'manifestId';
+  apiName: 'Isco9333Receipt';
+  primaryKeyApiName: 'receiptId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: FreightManifest.ObjectSet;
-    props: FreightManifest.Props;
-    linksType: FreightManifest.Links;
-    strictProps: FreightManifest.StrictProps;
-    requiredProps: 'manifestId';
-    apiName: 'FreightManifest';
-    description: 'A registered shipment manifest that declares expected weight and assigned docks for a freight handling operation.';
-    displayName: 'Freight Manifest';
+    objectSet: Isco9333Receipt.ObjectSet;
+    props: Isco9333Receipt.Props;
+    linksType: Isco9333Receipt.Links;
+    strictProps: Isco9333Receipt.StrictProps;
+    requiredProps: 'receiptId';
+    apiName: 'Isco9333Receipt';
+    description: 'Content-addressed CARv2 / B2 persistence receipt for ISCO-9333.';
+    displayName: 'ISCO-9333 Yataverse Receipt';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -132,36 +160,30 @@ export interface FreightManifest extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      palletUnits: $ObjectMetadata.Link<PalletUnit, true>;
+      schemeEntry: $ObjectMetadata.Link<Isco9333SchemeEntry, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'manifestId';
+    primaryKeyApiName: 'receiptId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'AssignedDocks'
+       *   display name: 'CanonicalTargetId'
        */
-      assignedDocks: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'CreatedAt'
        */
       createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'DeclaredWeightKg'
-       */
-      declaredWeightKg: $PropertyDef<'double', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -183,9 +205,39 @@ export interface FreightManifest extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'ManifestId'
+       *   display name: 'OntologyVerificationState'
        */
-      manifestId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ReceiptId'
+       */
+      receiptId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RootCid'
+       */
+      rootCid: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SchemeEntryId'
+       */
+      schemeEntryId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'StorageBackend'
+       */
+      storageBackend: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -201,25 +253,25 @@ export interface FreightManifest extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'WeightToleranceKg'
+       *   display name: 'VerifiedAt'
        */
-      weightToleranceKg: $PropertyDef<'double', 'nullable', 'single'>;
+      verifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
     };
-    rid: 'ri.FreightManifest';
+    rid: 'ri.Isco9333Receipt';
     status: 'ACTIVE';
-    titleProperty: 'manifestId';
+    titleProperty: 'receiptId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const FreightManifest = {
+export const Isco9333Receipt = {
   type: 'object',
-  apiName: 'FreightManifest',
+  apiName: 'Isco9333Receipt',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'manifestId',
+  primaryKeyApiName: 'receiptId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.FreightManifest',
+    rid: 'ri.Isco9333Receipt',
   },
-} satisfies FreightManifest & { internalDoNotUseMetadata: { rid: string } } as FreightManifest;
+} satisfies Isco9333Receipt & { internalDoNotUseMetadata: { rid: string } } as Isco9333Receipt;
